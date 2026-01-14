@@ -1,0 +1,18 @@
+# Rustfmt configuration for consistent code formatting
+# Only using stable features (no nightly-only options)
+
+# Basic formatting options (stable)
+edition = "2021"
+max_width = 100
+tab_spaces = 4
+newline_style = "Unix"
+use_small_heuristics = "Default"
+hard_tabs = false
+
+# Import organization (stable)
+reorder_imports = true
+reorder_modules = true
+
+# Code style (stable)
+remove_nested_parens = true
+match_block_trailing_comma = true

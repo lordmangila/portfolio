@@ -1,0 +1,77 @@
+run:
+  timeout: 5m
+  tests: true
+  skip-dirs:
+    - vendor
+
+linters:
+  enable:
+    # Essential correctness linters
+    - errcheck          # Check that error return values are used
+    - gosimple          # Simplifies code
+    - govet             # Reports suspicious constructs
+    - ineffassign       # Detects ineffectual assignments
+    - staticcheck       # Comprehensive static analysis
+    - typecheck         # Type checking
+    - unused            # Checks for unused constants, variables, functions and types
+    - varcheck          # Finds unused global variables and constants
+    
+    # Formatting and style
+    - gofmt             # Checks whether code was gofmt-ed
+    - goimports         # Checks import statements are formatted
+    
+    # Code quality and complexity
+    - gocyclo           # Computes and checks the cyclomatic complexity
+    - goconst           # Finds repeated strings that could be replaced by a constant
+    - gocritic          # Provides many checks that detect potential bugs
+    - gocognit          # Computes and checks the cognitive complexity
+    
+    # Best practices
+    - exportloopref     # Checks for pointers to enclosing loop variables
+    - nilerr            # Finds errors that are always nil
+    - noctx             # Finds sending http request without context.Context
+    - rowserrcheck      # Checks whether Err of rows is checked
+    - sqlclosecheck     # Checks that sql.Rows and sql.Stmt are closed
+    - thelper           # Detects test helpers without t.Helper() call
+    
+    # Security
+    - gosec             # Inspects source code for security problems
+
+linters-settings:
+  gofmt:
+    simplify: true
+  goimports:
+    local-prefixes: api-go
+  gocyclo:
+    min-complexity: 15
+  gocognit:
+    min-complexity: 15
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - experimental
+      - opinionated
+      - performance
+      - style
+    disabled-checks:
+      - dupImport
+      - ifElseChain
+      - octalLiteral
+      - whyNoLint
+      - wrapperFunc
+  gosec:
+    severity: medium
+    confidence: medium
+    # Exclude some rules that are too strict for small projects
+    excludes:
+      - G104
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - errcheck
+        - gosec

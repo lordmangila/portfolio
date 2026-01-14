@@ -1,0 +1,10 @@
+# Clippy configuration for Rust best practices
+# This file configures clippy lints to enforce best practices
+
+# Note: Most clippy configuration is done via command-line flags
+# This file is used for some specific settings if needed
+# The main configuration is in the pre-commit hook which runs:
+# cargo clippy -- -D warnings -W clippy::pedantic
+
+# Complexity threshold for cognitive complexity
+cognitive-complexity-threshold = 25

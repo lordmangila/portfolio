@@ -1,0 +1,76 @@
+http:
+  middlewares:
+    cors-headers:
+      headers:
+        accessControlAllowMethods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+          - OPTIONS
+        accessControlAllowOriginList:
+          - "http://localhost:3000"
+          - "http://localhost:3001"
+        accessControlAllowHeaders:
+          - "Content-Type"
+          - "Authorization"
+        accessControlAllowCredentials: true
+        accessControlMaxAge: 3600
+        addVaryHeader: true
+    strip-node:
+      stripPrefix:
+        prefixes: ["/api/node"]
+    strip-go:
+      stripPrefix:
+        prefixes: ["/api/go"]
+    strip-php:
+      stripPrefix:
+        prefixes: ["/api/php"]
+    strip-rust:
+      stripPrefix:
+        prefixes: ["/api/rust"]
+
+  routers:
+    node:
+      rule: PathPrefix(`/api/node`)
+      service: node
+      middlewares: [cors-headers, strip-node]
+
+    go:
+      rule: PathPrefix(`/api/go`)
+      service: go
+      middlewares: [cors-headers, strip-go]
+
+    php:
+      rule: PathPrefix(`/api/php`)
+      service: php
+      middlewares: [cors-headers, strip-php]
+
+    rust:
+      rule: PathPrefix(`/api/rust`)
+      service: rust
+      middlewares: [cors-headers, strip-rust]
+
+    dashboard:
+      rule: PathPrefix(`/dashboard`) || PathPrefix(`/api`)
+      service: api@internal
+      entryPoints:
+        - dashboard
+
+  services:
+    node:
+      loadBalancer:
+        servers:
+          - url: "http://api-node:4000"
+    go:
+      loadBalancer:
+        servers:
+          - url: "http://api-go:4000"
+    php:
+      loadBalancer:
+        servers:
+          - url: "http://api-php:80"
+    rust:
+      loadBalancer:
+        servers:
+          - url: "http://api-rust:4000"
