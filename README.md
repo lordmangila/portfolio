@@ -58,37 +58,48 @@ The gateway routes requests using path prefixes (`/api/node/*`, `/api/go/*`, `/a
 
 ### Prerequisites
 - Docker & Docker Compose
-- Node.js (for frontend development)
+- Node.js (optional, for frontend hot-reload development)
 
-### Backend Services
+### Quick Start
+
+Start the complete stack (frontend + backend services + gateway):
 
 ```bash
 cd infra
-
-# Start all services
 docker compose up -d
+```
 
+**Services available:**
+- Frontend: http://localhost:3000
+- API Gateway: http://localhost:8088
+- Traefik Dashboard: http://localhost:8089
+
+### Development Commands
+
+```bash
 # View logs
 docker compose logs -f [service-name]
 
-# Rebuild service
-docker compose up -d --build [service-name]
+# Rebuild and restart services
+docker compose up -d --build
 
 # Stop services
 docker compose down
 ```
 
-**Gateway endpoints:**
-- API Gateway: http://localhost:8088
-- Dashboard: http://localhost:8089
+### Frontend Development (Optional)
 
-### Frontend
+For hot-reload development, run the frontend separately:
 
 ```bash
 cd apps/web
 npm install
 npm run dev  # http://localhost:3000
 ```
+
+**Note:** When running frontend separately, ensure backend services are running via `docker compose up -d` in the `infra/` directory.
+
+For detailed infrastructure and deployment instructions, see [infra/README.md](./infra/README.md).
 
 ---
 
@@ -150,7 +161,7 @@ This architecture demonstrates how modern systems evolve beyond single-language 
 - Shared packages (`packages/contracts` for OpenAPI specs, `packages/db` for Prisma schema, `packages/shared` for utilities)
 - JWT authentication
 - Database integration (Prisma + Supabase)
-- Production deployment examples (Fly.io / AWS ECS)
+- Production deployment for backend services (Fly.io or AWS ECS)
 - Observability integration (Sentry / PostHog)
 
 ---

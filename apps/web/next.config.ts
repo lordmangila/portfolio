@@ -1,15 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  reactCompiler: true,
-
-  // Enable strict mode in development
+  output: 'export',
   reactStrictMode: true,
-
-  // Optimize images
   images: {
+    unoptimized: true, // Required for static export
     formats: ["image/avif", "image/webp"],
   },
+  trailingSlash: true,
+  reactCompiler: true,
 
   // Performance optimizations
   compress: true,
