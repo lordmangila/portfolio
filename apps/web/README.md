@@ -1,12 +1,10 @@
 # Frontend Application
 
-This is a [Next.js](https://nextjs.org) application configured for static export and deployed to [Fly.io](https://fly.io).
+Next.js application configured for static export, deployed to [Vercel](https://vercel.com).
 
-## Development
+## Local Development
 
-### Development Mode (Hot Reload)
-
-For active development with hot-reload:
+### Quick Start
 
 ```bash
 npm install
@@ -17,49 +15,33 @@ npm run dev  # http://localhost:3000
 
 ### Docker Compose (Full Stack)
 
-The frontend is included in the unified docker-compose setup. See [infra/README.md](../infra/README.md) for details.
+The frontend is included in the unified docker-compose setup:
 
 ```bash
 cd ../infra
 docker compose up -d
 ```
 
-## Deployment
+See [infra/README.md](../infra/README.md) for details.
 
-The frontend is deployed to [Fly.io](https://fly.io) as a static Next.js application.
+## Analytics
 
-### Prerequisites
+[Vercel Analytics](https://vercel.com/analytics) is integrated for page view tracking and performance monitoring.
 
-- [Fly.io CLI](https://fly.io/docs/getting-started/installing-flyctl/) installed
-- Authenticated with Fly.io: `flyctl auth login`
+- Automatically enabled when deployed to Vercel
+- No additional configuration needed
+- View analytics in your Vercel dashboard
 
-### Deploy
+## Production Deployment
 
-```bash
-flyctl deploy
-```
+**Vercel Setup:**
+1. Import GitHub repository
+2. Configure:
+   - Root Directory: `apps/web`
+   - Framework: **Other** (not Next.js - this is a static export)
+   - Build Command: `npm run build`
+   - Output Directory: `out`
+3. Environment variable: `NEXT_PUBLIC_API_BASE_URL` (Railway gateway URL)
+4. Deploy
 
-### Useful Commands
-
-```bash
-# View deployment logs
-flyctl logs --tail
-
-# Check app status
-flyctl status
-
-# Open deployed app
-flyctl open
-
-# View deployment history
-flyctl releases
-```
-
-**Live deployment:** https://portfolio.lordmangila.com
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For detailed instructions, see [Vercel documentation](https://vercel.com/docs).

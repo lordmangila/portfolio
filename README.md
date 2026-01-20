@@ -10,6 +10,7 @@ This portfolio demonstrates architectural decision-making, service isolation, an
 
 ## Architecture
 
+### Local Development
 ```
 Next.js (Frontend)
         |
@@ -22,11 +23,25 @@ Node.js      Go      PHP     Rust
 (Fastify) (net/http) (Laravel) (Axum)
 ```
 
+### Production Deployment
+```
+Next.js (Frontend) - Vercel
+        |
+        v
+  Custom API Gateway - Railway
+        |
+  ┌─────┴─────┬───────┬────────┐
+  │           │       │        │
+Node.js      Go      PHP     Rust - Railway
+(Fastify) (net/http) (Laravel) (Axum)
+```
+
 **Key characteristics:**
 - Single frontend and API gateway
 - Multiple backend implementations
 - Shared API contract
 - Language choice based on workload requirements
+- Production deployment: Frontend on Vercel, Backends on Railway
 
 ---
 
@@ -103,6 +118,20 @@ For detailed infrastructure and deployment instructions, see [infra/README.md](.
 
 ---
 
+## Production Deployment
+
+The application is deployed to production using:
+
+- **Frontend**: [Vercel](https://vercel.com) - Next.js static export with automatic deployments
+- **Backend Services**: [Railway](https://railway.app) - All 4 API services (Node.js, Go, PHP, Rust) + API Gateway
+- **Architecture**: Custom Express.js API Gateway routes frontend requests to backend services
+- **Resource Limits**: Each service configured with 1 vCPU, 0.5 GB RAM, auto-sleep enabled
+- **Analytics**: Vercel Analytics integrated for page view tracking
+
+For detailed deployment instructions, see [infra/README.md](./infra/README.md).
+
+---
+
 ## Utils
 
 Development utilities for cross-service operations:
@@ -156,12 +185,15 @@ This architecture demonstrates how modern systems evolve beyond single-language 
 
 ---
 
+## Analytics
+
+The frontend includes [Vercel Analytics](https://vercel.com/analytics) for page view tracking and performance monitoring. Analytics is automatically enabled when deployed to Vercel and requires no additional configuration.
+
 ## Future Enhancements
 
 - Shared packages (`packages/contracts` for OpenAPI specs, `packages/db` for Prisma schema, `packages/shared` for utilities)
 - JWT authentication
 - Database integration (Prisma + Supabase)
-- Production deployment for backend services (Fly.io or AWS ECS)
 - Observability integration (Sentry / PostHog)
 
 ---

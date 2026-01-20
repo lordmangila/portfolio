@@ -51,6 +51,12 @@ http:
       service: rust
       middlewares: [cors-headers, strip-rust]
 
+    frontend:
+      rule: PathPrefix(`/`)
+      service: frontend
+      priority: 1
+      middlewares: [cors-headers]
+
     dashboard:
       rule: PathPrefix(`/dashboard`) || PathPrefix(`/api`)
       service: api@internal
@@ -74,3 +80,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://api-rust:4000"
+    frontend:
+      loadBalancer:
+        servers:
+          - url: "http://frontend:3000"

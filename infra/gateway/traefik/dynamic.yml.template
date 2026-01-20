@@ -1,0 +1,82 @@
+http:
+  middlewares:
+    cors-headers:
+      headers:
+        accessControlAllowMethods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+          - OPTIONS
+        accessControlAllowOriginList:
+          - "http://localhost:3000"
+          - "http://localhost:3001"
+          - "https://portfolio.lordmangila.com"
+          - "https://portfolio.fly.dev"
+        accessControlAllowHeaders:
+          - "Content-Type"
+          - "Authorization"
+        accessControlAllowCredentials: true
+        accessControlMaxAge: 3600
+        addVaryHeader: true
+    strip-node:
+      stripPrefix:
+        prefixes: ["/api/node"]
+    strip-go:
+      stripPrefix:
+        prefixes: ["/api/go"]
+    strip-php:
+      stripPrefix:
+        prefixes: ["/api/php"]
+    strip-rust:
+      stripPrefix:
+        prefixes: ["/api/rust"]
+
+  routers:
+    node:
+      rule: PathPrefix(`/api/node`)
+      service: node
+      middlewares: [cors-headers, strip-node]
+
+    go:
+      rule: PathPrefix(`/api/go`)
+      service: go
+      middlewares: [cors-headers, strip-go]
+
+    php:
+      rule: PathPrefix(`/api/php`)
+      service: php
+      middlewares: [cors-headers, strip-php]
+
+    rust:
+      rule: PathPrefix(`/api/rust`)
+      service: rust
+      middlewares: [cors-headers, strip-rust]
+
+    frontend:
+      rule: PathPrefix(`/`)
+      service: frontend
+      priority: 1
+      middlewares: [cors-headers]
+
+  services:
+    node:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:4000"
+    go:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:4001"
+    php:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:80"
+    rust:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:4002"
+    frontend:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:3000"

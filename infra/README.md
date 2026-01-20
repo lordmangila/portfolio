@@ -1,6 +1,6 @@
 # Infrastructure & Deployment
 
-Infrastructure configuration and deployment scripts for the portfolio application.
+Infrastructure configuration for the portfolio application.
 
 ## Local Development
 
@@ -30,50 +30,40 @@ docker compose up -d --build
 
 ## Production Deployment
 
-### Unified Deployment
+### Architecture
 
-Deploy all services to Fly.io:
+- **Frontend**: Vercel (Next.js static export)
+- **Backends**: Railway (4 API services + gateway)
 
-```bash
-./deploy.sh
-```
+### Quick Setup
 
-Deploys frontend and backend services that have `fly.toml` configuration files.
+**Railway (Backends):**
+1. Create project and add 5 services (Node, Go, PHP, Rust, Gateway)
+2. For each service:
+   - Root Directory: `services/api-{name}` (or `services/api-gateway`)
+   - Branch: `master`
+   - Builder: Railpack
+   - Enable Public Networking
+   - Enable Serverless (auto-sleep)
+3. Gateway environment variables:
+   - `API_NODE_URL`, `API_GO_URL`, `API_PHP_URL`, `API_RUST_URL` (HTTPS URLs)
+   - `ALLOWED_ORIGINS` (your Vercel URL)
 
-### Individual Deployment
+**Vercel (Frontend):**
+1. Import repo, set Root Directory: `apps/web`
+2. Framework: **Other** (not Next.js - this is a static export)
+3. Environment variable: `NEXT_PUBLIC_API_BASE_URL` (Railway gateway URL)
 
-```bash
-# Frontend
-cd ../apps/web && flyctl deploy
+**Custom Domain (Optional):**
+- Add `portfolio-api.lordmangila.com` in Railway → API Gateway → Custom Domain
+- Add CNAME record in DNS: `portfolio-api` → Railway CNAME target
+- Update Vercel `NEXT_PUBLIC_API_BASE_URL` to use custom domain
 
-# Backend services
-cd ../services/api-node && flyctl deploy
-```
+For detailed instructions, see Railway and Vercel documentation.
 
-## Architecture
+## Configuration Files
 
-**Local:** Frontend → Traefik Gateway → Backend Services (Docker Compose)  
-**Production:** Frontend (Fly.io) → Backend Services (Fly.io)
-
-## Configuration
-
-- `docker-compose.yml` - Service definitions for local development
-- `gateway/traefik/dynamic.yml` - API routing rules
-- All services on `portfolio-network` bridge network
-
-## Troubleshooting
-
-**Port conflicts:** Stop conflicting services or modify port mappings in `docker-compose.yml`
-
-**Service issues:** Check logs with `docker compose logs [service-name]`
-
-**Network issues:** Recreate with `docker compose down && docker network prune && docker compose up -d`
-
-## Future Enhancements
-
-- [ ] Add Docker health checks to docker-compose.yml
-- [ ] Implement service discovery for production
-- [ ] Add monitoring and logging aggregation
-- [ ] Set up CI/CD pipeline for automated deployments
-- [ ] Configure Fly.io private networking for backend services
-- [ ] Deploy backend services to production (Fly.io)
+- `docker-compose.yml` - Local development services
+- `gateway/traefik/dynamic.yml` - Local API routing
+- `services/*/railway.json` - Railway deployment configs
+- `apps/web/vercel.json` - Vercel deployment config
